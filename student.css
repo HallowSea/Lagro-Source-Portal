@@ -1,0 +1,532 @@
+/* =====================================================================
+   LagroSource Portal - student.css
+   Used ONLY by student-library.php. Does not depend on style.css.
+
+   1. Base      2. Top bar      3. Page content
+   4. Filters   5. Cards        6. Responsive
+   ===================================================================== */
+
+/* ===== 1. Base ===== */
+:root {
+    --forest: #0b3d2e;
+    --green: #166534;
+    --mint: #dff3e3;
+    --sage: #b7d9a8;
+    --canvas: #f9fbf8;
+    --ink: #1f2937;
+    --muted: #5d6b63;
+    --line: #dde5dc;
+    --shadow: 0 16px 48px #0b3d2e0b;
+    --font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 104px;
+}
+body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--canvas);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+h1,
+h2,
+h3 {
+    color: var(--forest);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button,
+input,
+select {
+    font: inherit;
+}
+button {
+    color: inherit;
+    cursor: pointer;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #2e7d32;
+    outline-offset: 4px;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.skip-link {
+    position: fixed;
+    top: -80px;
+    left: 16px;
+    background: var(--forest);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    z-index: 200;
+}
+.skip-link:focus {
+    top: 12px;
+}
+.small {
+    font-size: 0.875rem;
+}
+.muted {
+    color: var(--muted);
+}
+.eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+/* ===== 2. Top bar ===== */
+.app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 36px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--forest);
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.2;
+}
+.brand-mark {
+    border: 1.6px solid var(--green);
+    padding: 5px 6px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+}
+.brand small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+.topbar-context {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+    font-size: 0.8125rem;
+}
+.topbar-context strong {
+    color: var(--forest);
+    font-weight: 550;
+}
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-left: auto;
+}
+.timer {
+    color: var(--forest);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.topbar-person {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+.topbar-person strong {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--forest);
+}
+.topbar-person small {
+    display: block;
+    font-size: 0.6875rem;
+    color: var(--muted);
+}
+.avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e2eddd;
+    color: var(--forest);
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+/* ===== 3. Page content ===== */
+.workspace {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: 34px 36px 48px;
+}
+.page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+.page-heading h1 {
+    font-size: clamp(1.8rem, 3vw, 2.25rem);
+}
+.page-heading p {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+.page-heading .eyebrow {
+    margin: 0 0 8px;
+    color: var(--green);
+    font-size: 0.6875rem;
+}
+.badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 6px;
+    padding: 4px 9px;
+    background: #edf0ea;
+    color: #566153;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+.badge.approved {
+    background: #e6f4e8;
+    color: var(--green);
+}
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding: 30px;
+    border-radius: 16px;
+    background: var(--forest);
+    color: #fff;
+}
+.welcome-banner::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    right: 25%;
+    top: -160px;
+    border: 25px solid #ffffff09;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.welcome-banner h2 {
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1.25;
+}
+.welcome-banner p {
+    max-width: 580px;
+    margin-top: 10px;
+    color: #d1e2d4;
+    font-size: 0.875rem;
+}
+.welcome-banner .eyebrow {
+    margin-top: 0;
+    color: var(--sage);
+}
+.welcome-icon {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #ffffff12;
+}
+.subheading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 32px 0 20px;
+}
+.subheading h2 {
+    font-size: 1.4rem;
+}
+
+/* ===== 4. Search and filter ===== */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.search-field {
+    flex: 1;
+    min-width: 200px;
+    max-width: 420px;
+}
+.input,
+.select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #cbd7cc;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+.input:focus,
+.select:focus {
+    border-color: var(--green);
+}
+.input::placeholder {
+    color: #7e8980;
+}
+.select {
+    appearance: none;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%235D6B63' stroke-width='1.5'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+.student-filter .select {
+    min-width: 170px;
+}
+
+/* ===== 5. Resource cards ===== */
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+.resource-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    transition:
+        box-shadow 0.18s,
+        transform 0.18s;
+}
+.resource-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+.file-cover {
+    position: relative;
+    overflow: hidden;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    background: #e6efdd;
+    color: #426a39;
+}
+.file-cover::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -40px;
+    bottom: -70px;
+    border: 24px solid #ffffff55;
+    border-radius: 50%;
+}
+.file-cover.video {
+    background: #e4ecee;
+    color: #39606e;
+}
+.file-cover.image {
+    background: #f3ecd8;
+    color: #8a7137;
+}
+.file-cover.document {
+    background: #e5e9f3;
+    color: #525f83;
+}
+.file-cover.presentation {
+    background: #f4e7df;
+    color: #916345;
+}
+.file-cover.article {
+    background: #eae6ef;
+    color: #70587b;
+}
+.file-cover-label {
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+.resource-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+}
+.resource-body h3 {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+}
+.resource-body p {
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+.resource-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+.resource-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 0.75rem;
+}
+.inline-form {
+    margin: 0;
+}
+.icon-button {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--muted);
+}
+.icon-button::before {
+    content: "\2661"; /* heart outline for "Save" */
+    font-size: 1.2rem;
+}
+.icon-button:hover {
+    background: var(--mint);
+    color: var(--green);
+}
+
+/* ===== 6. Responsive ===== */
+@media (max-width: 1000px) {
+    .resource-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .topbar-context {
+        display: none;
+    }
+}
+@media (max-width: 800px) {
+    .app-topbar {
+        height: 74px;
+        padding: 0 20px;
+    }
+    .workspace {
+        padding: 28px 20px 40px;
+    }
+    .welcome-banner {
+        align-items: flex-start;
+    }
+}
+@media (max-width: 560px) {
+    .app-topbar {
+        padding: 0 16px;
+        gap: 12px;
+    }
+    .brand small,
+    .topbar-person > div {
+        display: none;
+    }
+    .workspace {
+        padding: 24px 16px 36px;
+    }
+    .page-heading {
+        flex-direction: column;
+        gap: 16px;
+    }
+    .welcome-banner {
+        flex-direction: column;
+        padding: 24px;
+    }
+    .search-field {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+    .student-filter {
+        width: 100%;
+    }
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+@media print {
+    .app-topbar,
+    .toolbar {
+        display: none;
+    }
+    body {
+        background: #fff;
+    }
+}
